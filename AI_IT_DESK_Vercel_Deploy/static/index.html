@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>AI IT Desk | Employee Support</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="AI IT Desk home">
+      <span class="brand-mark">IT</span>
+      <span><strong>AI IT DESK</strong><small>Support that keeps work moving</small></span>
+    </a>
+    <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="submit">Submit a ticket</button>
+      <button class="nav-link" data-view="track">Track a ticket</button>
+      <button class="nav-link" data-view="workflow">Workflow</button>
+      <button class="nav-link" data-view="staff">Support desk</button>
+      <button class="nav-link hidden" id="managerNav" data-view="manager">Management</button>
+      <button class="nav-link hidden" id="settingsNav" data-view="settings">Settings</button>
+      <button class="nav-link hidden" id="logoutNav">Sign out</button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main>
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> IT SUPPORT, MADE SIMPLE</div>
+          <h1>How can we help<br><span>you today?</span></h1>
+          <p>Get the right help, at the right time. Tell us what's happening and we'll route your request to the right team.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" data-go="submit">Create a support ticket <span>→</span></button>
+            <button class="button button-quiet" data-go="track">Track an existing ticket</button>
+          </div>
+          <div class="trust-row"><span>● Smart ticket routing</span><span>● Clear progress updates</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-center"><span>✦</span><small>IT<br>HELP</small></div>
+          <div class="art-chip chip-one">✓ &nbsp; Connected</div>
+          <div class="art-chip chip-two">24/7 &nbsp; Support</div>
+          <div class="art-chip chip-three">↗ &nbsp; Ticket routed</div>
+        </div>
+      </div>
+      <div class="section-heading">
+        <div><div class="eyebrow">YOUR SUPPORT, IN THREE STEPS</div><h2>Get back to what matters</h2></div>
+        <p>Our helpdesk makes it easy to report a problem and follow it through to resolution.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon purple">01</div><h3>Tell us what happened</h3><p>Share a few details about your issue. Add an attachment if it helps explain the problem.</p></article>
+        <article class="feature-card"><div class="feature-icon blue">02</div><h3>We find the right team</h3><p>Smart triage categorizes your request, estimates its urgency and routes it to the right support desk.</p></article>
+        <article class="feature-card"><div class="feature-icon green">03</div><h3>Follow every update</h3><p>Use your ticket number and registered email to check progress whenever you need to.</p></article>
+      </div>
+      <div class="category-section">
+        <div><div class="eyebrow">HERE FOR YOU</div><h2>Support for every workday</h2><p>Choose the closest match when submitting. Not sure? We'll help route it.</p></div>
+        <div class="category-pills"><span>⌘ &nbsp; Hardware</span><span>⌁ &nbsp; Network &amp; connectivity</span><span>✉ &nbsp; Mailing support</span><span>▦ &nbsp; ERP / SAP</span><span>✦ &nbsp; General IT support</span></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-submit">
+      <div class="page-heading"><div class="eyebrow">EMPLOYEE SUPPORT</div><h1>Submit a ticket</h1><p>Describe the issue and our support team will take it from here.</p></div>
+      <form class="panel form-panel" id="ticketForm">
+        <div class="form-section-title"><span class="step-number">1</span><div><h2>Your details</h2><p>We'll use these details to keep you updated.</p></div></div>
+        <div class="form-grid">
+          <label>Full name <span class="required">*</span><input name="employee_name" required maxlength="120" placeholder="e.g. Alex Morgan"></label>
+          <label>Work email <span class="required">*</span><input name="employee_email" required type="email" maxlength="254" placeholder="you@company.com"></label>
+          <label>Department <span class="required">*</span><select name="department" id="departmentSelect" required><option value="">Loading departments…</option></select></label>
+          <label>Employee ID <span class="optional">(optional)</span><input name="employee_id" maxlength="80" placeholder="Your employee ID"></label>
+          <label class="full-width">Office / location <span class="optional">(optional)</span><input name="location" maxlength="150" placeholder="Building, floor or site"></label>
+        </div>
+        <div class="form-section-title issue-title"><span class="step-number">2</span><div><h2>Tell us about the issue</h2><p>Include what you were doing and any error message you saw.</p></div></div>
+        <div class="form-grid">
+          <label class="full-width">Issue description <span class="required">*</span><textarea name="issue_description" required minlength="10" maxlength="10000" rows="5" placeholder="Describe what's not working and how it's affecting your work…"></textarea></label>
+          <label class="full-width">Attach a file <span class="optional">(optional, max 5 MB; PDF, image, text or Office document)</span><input name="attachment" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.docx,.xlsx"></label>
+        </div>
+        <div class="form-footer"><span>Your information is used only to handle your support request.</span><button class="button button-primary" type="submit">Submit ticket <span>→</span></button></div>
+      </form>
+      <div id="ticketCreated" class="result-box hidden"></div>
+    </section>
+
+    <section class="view" id="view-track">
+      <div class="page-heading"><div class="eyebrow">TICKET PROGRESS</div><h1>Track your ticket</h1><p>Enter your ticket number and the email address used when you submitted it.</p></div>
+      <form class="panel track-form" id="trackForm">
+        <label>Ticket number<input name="ticket_no" required placeholder="e.g. IT-2026-000001"></label>
+        <label>Registered email<input name="email" type="email" required placeholder="you@company.com"></label>
+        <button class="button button-primary" type="submit">Find my ticket <span>→</span></button>
+      </form>
+      <div id="trackedTicket"></div>
+    </section>
+
+    <section class="view" id="view-workflow">
+      <div class="page-heading"><div class="eyebrow">BEHIND EVERY REQUEST</div><h1>How your ticket moves</h1><p>From the moment you submit to the moment the issue is resolved.</p></div>
+      <div class="panel workflow-panel">
+        <div class="workflow-node"><div class="workflow-icon">01</div><div><h3>Ticket intake</h3><p>Your details and issue description are validated securely.</p></div></div><div class="workflow-line"></div>
+        <div class="workflow-node"><div class="workflow-icon">02</div><div><h3>Issue classification</h3><p>The issue is classified into a support category with suggested troubleshooting.</p></div></div><div class="workflow-line"></div>
+        <div class="workflow-node"><div class="workflow-icon">03</div><div><h3>Impact &amp; priority</h3><p>Urgency and business impact help set a response priority.</p></div></div><div class="workflow-line"></div>
+        <div class="workflow-node"><div class="workflow-icon">04</div><div><h3>Smart routing</h3><p>Your ticket is sent to the team best equipped to help.</p></div></div><div class="workflow-line"></div>
+        <div class="workflow-node"><div class="workflow-icon">05</div><div><h3>Support &amp; resolution</h3><p>The support team updates the ticket until the issue is resolved.</p></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-staff">
+      <div id="staffLogin" class="page-heading"><div class="eyebrow">TEAM WORKSPACE</div><h1>Support desk</h1><p>Sign in to manage tickets assigned to your support desk.</p></div>
+      <form id="loginForm" class="panel login-panel">
+        <label>Username<input name="username" required autocomplete="username"></label>
+        <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+        <button class="button button-primary" type="submit">Sign in <span>→</span></button>
+        <p class="form-hint">Staff accounts are provisioned by your system administrator.</p>
+      </form>
+      <div id="staffWorkspace" class="hidden">
+        <div class="page-heading compact-heading"><div class="eyebrow" id="staffDesk"></div><h1>Support desk</h1><p id="staffGreeting"></p></div>
+        <div class="filter-row panel">
+          <label>Search<input id="staffSearch" placeholder="Ticket number or requester"></label>
+          <label>Status<select id="staffStatus"><option value="">All statuses</option><option>Open</option><option>In Progress</option><option>Waiting for User</option><option>Resolved</option><option>Closed</option></select></label>
+          <label>Priority<select id="staffPriority"><option value="">All priorities</option><option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option></select></label>
+          <button class="button button-primary" id="refreshStaff">Refresh</button>
+        </div>
+        <div id="staffTickets"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-manager">
+      <div class="page-heading"><div class="eyebrow">SERVICE OVERVIEW</div><h1>Management dashboard</h1><p>Understand ticket volume, priority, status and service-level performance.</p></div>
+      <div id="managerTotals" class="stats-grid"></div>
+      <div class="charts-grid">
+        <article class="panel chart-card"><h2>Tickets by status</h2><div id="statusChart"></div></article>
+        <article class="panel chart-card"><h2>Tickets by priority</h2><div id="priorityChart"></div></article>
+        <article class="panel chart-card"><h2>Tickets by category</h2><div id="categoryChart"></div></article>
+      </div>
+      <div class="panel table-panel"><div class="table-heading"><div><h2>Recently submitted</h2><p>Latest employee requests across all support desks.</p></div><div class="export-actions"><a class="button button-outline" href="/api/manager/export?format=csv">Export CSV</a><a class="button button-outline" href="/api/manager/export?format=xlsx">Export Excel</a></div></div><div id="recentTickets"></div></div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="page-heading"><div class="eyebrow">ADMINISTRATION</div><h1>System settings</h1><p>Manage service targets, working hours and notification history.</p></div>
+      <form class="panel settings-panel" id="slaForm"><div class="table-heading"><div><h2>Service-level targets</h2><p>Response and resolution targets are measured in minutes and hours.</p></div></div><div id="slaFields"></div><button class="button button-primary" type="submit">Save SLA targets</button></form>
+      <form class="panel settings-panel" id="generalSettingsForm"><div class="table-heading"><div><h2>Working hours</h2><p>Set the helpdesk's standard working schedule.</p></div></div>
+        <div class="form-grid"><label>Start time<input name="working_hours_start" type="time" required></label><label>End time<input name="working_hours_end" type="time" required></label><fieldset class="full-width"><legend>Working days</legend><div class="days-row" id="workingDays"></div></fieldset><label class="full-width">Public holidays <span class="optional">(one date per line)</span><textarea name="public_holidays" rows="3"></textarea></label></div>
+        <button class="button button-primary" type="submit">Save working hours</button>
+      </form>
+      <div class="panel table-panel"><div class="table-heading"><div><h2>Email delivery history</h2><p>Recent ticket notification attempts.</p></div></div><div id="emailLogs"></div></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-inner"><span>© <span id="year"></span> AI IT Desk</span><span>Here to help you keep work moving.</span></div></footer>
+
+  <div class="chatbot">
+    <button id="chatLauncher" class="chat-launcher" aria-label="Open ASK ME assistant"><span class="chat-spark">✦</span> ASK ME <span class="chat-launcher-dot"></span></button>
+    <section class="chat-window hidden" id="chatWindow" aria-label="ASK ME assistant">
+      <header class="chat-header"><div class="chat-avatar">✦</div><div><strong>ASK ME</strong><small><span class="online-dot"></span> IT helpdesk assistant</small></div><button class="chat-close" id="chatClose" aria-label="Close chat">×</button></header>
+      <div class="chat-messages" id="chatMessages"><div class="chat-bubble assistant-bubble">Hi there! 👋 I'm here to help with your IT support. What can I do for you?</div><div class="quick-actions"><button data-chat="I need to submit a new ticket">＋ Submit a ticket</button><button data-chat="Show me the support categories">▦ View categories</button><button data-chat="How are ticket priorities decided?">◷ Ticket priorities</button><button data-chat="I need help tracking a ticket">⌕ Track a ticket</button></div></div>
+      <form class="chat-input-row" id="chatForm"><input name="message" id="chatInput" autocomplete="off" placeholder="Type your question…" maxlength="1000" required><button aria-label="Send message" type="submit">↑</button></form>
+      <div class="chat-privacy">AI responses can be inaccurate. Don't share passwords or sensitive information.</div>
+    </section>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
